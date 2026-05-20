@@ -1,0 +1,10 @@
+{
+  "name": "grammar-swissjs",
+  "version": "0.1.0",
+  "description": "TextMate grammar for SwissJS (.ui / .uix) component files",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kibologic/grammar-swissjs"
+  }
+}

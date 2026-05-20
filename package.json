@@ -1,7 +1,7 @@
 {
-  "name": "grammar-swissjs",
-  "version": "0.1.0",
-  "description": "TextMate grammar for SwissJS (.ui / .uix) component files",
+  "name": "grammar-swiss-ui",
+  "version": "0.2.0",
+  "description": "TextMate grammar for Swiss UI (.ui / .uix) component files",
   "license": "MIT",
   "repository": {
     "type": "git",

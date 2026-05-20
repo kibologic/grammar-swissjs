@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-  "name": "SwissJS",
-  "scopeName": "source.swissjs",
+  "name": "Swiss UI",
+  "scopeName": "source.swissui",
   "fileTypes": ["ui", "uix"],
   "patterns": [
     { "include": "#swiss-component-decl" },
@@ -22,14 +22,14 @@
       "comment": "component Foo { ... } — transforms to export class Foo extends SwissComponent",
       "begin": "\\b(component)\\s+([A-Z][A-Za-z0-9_]*)\\s*(?=\\{)",
       "beginCaptures": {
-        "1": { "name": "keyword.control.component.swissjs" },
-        "2": { "name": "entity.name.type.class.component.swissjs" }
+        "1": { "name": "keyword.control.component.swissui" },
+        "2": { "name": "entity.name.type.class.component.swissui" }
       },
       "end": "\\}",
       "endCaptures": {
-        "0": { "name": "punctuation.definition.block.end.swissjs" }
+        "0": { "name": "punctuation.definition.block.end.swissui" }
       },
-      "name": "meta.component.swissjs",
+      "name": "meta.component.swissui",
       "patterns": [
         { "include": "#swiss-state-block" },
         { "include": "#swiss-lifecycle" },
@@ -48,18 +48,18 @@
       "comment": "state { let x: T = v; } — transforms each decl to Signal-backed getter/setter",
       "begin": "\\b(state)\\s*\\{",
       "beginCaptures": {
-        "1": { "name": "keyword.control.state.swissjs" }
+        "1": { "name": "keyword.control.state.swissui" }
       },
       "end": "\\}",
-      "name": "meta.block.state.swissjs",
+      "name": "meta.block.state.swissui",
       "patterns": [
         {
           "match": "\\b(let|const)\\b",
-          "name": "keyword.other.swissjs"
+          "name": "keyword.other.swissui"
         },
         {
           "match": "\\b([a-z_][A-Za-z0-9_]*)(?=\\s*:)",
-          "name": "variable.other.reactive.signal.swissjs"
+          "name": "variable.other.reactive.signal.swissui"
         },
         { "include": "source.ts#type-annotation" },
         { "include": "source.ts#expression" }
@@ -72,12 +72,12 @@
         {
           "begin": "\\b(async\\s+)?(mount|unmount|effect)\\s*(\\(\\))?\\s*\\{",
           "beginCaptures": {
-            "1": { "name": "keyword.control.async.swissjs" },
-            "2": { "name": "keyword.control.lifecycle.swissjs" },
-            "3": { "name": "punctuation.definition.parameters.swissjs" }
+            "1": { "name": "keyword.control.async.swissui" },
+            "2": { "name": "keyword.control.lifecycle.swissui" },
+            "3": { "name": "punctuation.definition.parameters.swissui" }
           },
           "end": "\\}",
-          "name": "meta.block.lifecycle.swissjs",
+          "name": "meta.block.lifecycle.swissui",
           "patterns": [
             { "include": "#html-tagged-template" },
             { "include": "#css-tagged-template" },
@@ -91,9 +91,9 @@
       "comment": "reactive let x: T = v; — transforms to private field",
       "match": "\\b(reactive)\\s+(let)\\s+([a-z_][A-Za-z0-9_]*)",
       "captures": {
-        "1": { "name": "keyword.control.reactive.swissjs" },
-        "2": { "name": "keyword.other.swissjs" },
-        "3": { "name": "variable.other.reactive.swissjs" }
+        "1": { "name": "keyword.control.reactive.swissui" },
+        "2": { "name": "keyword.other.swissui" },
+        "3": { "name": "variable.other.reactive.swissui" }
       }
     },
 
@@ -101,9 +101,9 @@
       "comment": "computed get x() { } — transforms to private getter",
       "match": "\\b(computed)\\s+(get)\\s+([a-z_][A-Za-z0-9_]*)",
       "captures": {
-        "1": { "name": "keyword.control.computed.swissjs" },
-        "2": { "name": "keyword.other.swissjs" },
-        "3": { "name": "entity.name.function.computed.swissjs" }
+        "1": { "name": "keyword.control.computed.swissui" },
+        "2": { "name": "keyword.other.swissui" },
+        "3": { "name": "entity.name.function.computed.swissui" }
       }
     },
 
@@ -111,7 +111,7 @@
       "comment": "props = { ... } — static propTypes declaration",
       "match": "\\b(props)\\s*(?==)",
       "captures": {
-        "1": { "name": "keyword.operator.props.swissjs" }
+        "1": { "name": "keyword.operator.props.swissui" }
       }
     },
 
@@ -119,9 +119,9 @@
       "comment": "export let x: T; — component input prop",
       "match": "^\\s*(export)\\s+(let)\\s+([a-z_][A-Za-z0-9_]*)",
       "captures": {
-        "1": { "name": "keyword.control.export.swissjs" },
-        "2": { "name": "keyword.other.swissjs" },
-        "3": { "name": "variable.other.prop.swissjs" }
+        "1": { "name": "keyword.control.export.swissui" },
+        "2": { "name": "keyword.other.swissui" },
+        "3": { "name": "variable.other.prop.swissui" }
       }
     },
 
@@ -131,21 +131,21 @@
           "comment": "@requires('cap1', 'cap2') — capability declaration",
           "begin": "(@)(requires)\\s*(\\()",
           "beginCaptures": {
-            "1": { "name": "punctuation.decorator.at-sign.swissjs" },
-            "2": { "name": "support.function.decorator.requires.swissjs" },
-            "3": { "name": "punctuation.definition.parameters.begin.swissjs" }
+            "1": { "name": "punctuation.decorator.at-sign.swissui" },
+            "2": { "name": "support.function.decorator.requires.swissui" },
+            "3": { "name": "punctuation.definition.parameters.begin.swissui" }
           },
           "end": "\\)",
           "endCaptures": {
-            "0": { "name": "punctuation.definition.parameters.end.swissjs" }
+            "0": { "name": "punctuation.definition.parameters.end.swissui" }
           },
-          "name": "meta.decorator.requires.swissjs",
+          "name": "meta.decorator.requires.swissui",
           "patterns": [
             {
               "match": "'(network|analytics|payment|[^']*)'",
               "captures": {
-                "0": { "name": "string.quoted.single.swissjs" },
-                "1": { "name": "support.type.capability.swissjs" }
+                "0": { "name": "string.quoted.single.swissui" },
+                "1": { "name": "support.type.capability.swissui" }
               }
             }
           ]
@@ -154,8 +154,8 @@
           "comment": "@capability, @property, @state, @query, @queryAll, @event, @provide, @inject",
           "match": "(@)(capability|property|state|query|queryAll|event|provide|inject)\\b",
           "captures": {
-            "1": { "name": "punctuation.decorator.at-sign.swissjs" },
-            "2": { "name": "support.function.decorator.swissjs" }
+            "1": { "name": "punctuation.decorator.at-sign.swissui" },
+            "2": { "name": "support.function.decorator.swissui" }
           }
         }
       ]
@@ -165,20 +165,20 @@
       "comment": "html`...` — embedded HTML with expression interpolation",
       "begin": "\\b(html)(`)",
       "beginCaptures": {
-        "1": { "name": "support.function.tag.html.swissjs" },
-        "2": { "name": "punctuation.definition.template-expression.begin.swissjs" }
+        "1": { "name": "support.function.tag.html.swissui" },
+        "2": { "name": "punctuation.definition.template-expression.begin.swissui" }
       },
       "end": "`",
       "endCaptures": {
-        "0": { "name": "punctuation.definition.template-expression.end.swissjs" }
+        "0": { "name": "punctuation.definition.template-expression.end.swissui" }
       },
-      "name": "meta.embedded.block.html.swissjs",
-      "contentName": "meta.template.html.swissjs",
+      "name": "meta.embedded.block.html.swissui",
+      "contentName": "meta.template.html.swissui",
       "patterns": [
         {
           "comment": "Swiss directives inside HTML templates",
           "match": "\\b(v-if|v-for|v-bind|\\*if|\\*for|\\*bind)\\b",
-          "name": "support.type.directive.swissjs"
+          "name": "support.type.directive.swissui"
         },
         {
           "comment": "Expression interpolations ${...}",
@@ -201,15 +201,15 @@
       "comment": "css`...` — embedded CSS",
       "begin": "\\b(css)(`)",
       "beginCaptures": {
-        "1": { "name": "support.function.tag.css.swissjs" },
-        "2": { "name": "punctuation.definition.template-expression.begin.swissjs" }
+        "1": { "name": "support.function.tag.css.swissui" },
+        "2": { "name": "punctuation.definition.template-expression.begin.swissui" }
       },
       "end": "`",
       "endCaptures": {
-        "0": { "name": "punctuation.definition.template-expression.end.swissjs" }
+        "0": { "name": "punctuation.definition.template-expression.end.swissui" }
       },
-      "name": "meta.embedded.block.css.swissjs",
-      "contentName": "meta.template.css.swissjs",
+      "name": "meta.embedded.block.css.swissui",
+      "contentName": "meta.template.css.swissui",
       "patterns": [
         {
           "begin": "(\\$\\{)",
@@ -230,7 +230,7 @@
     "swiss-directives-in-jsx": {
       "comment": "v-if, v-for, v-bind, *if, *for, *bind as JSX attribute names",
       "match": "\\b(v-if|v-for|v-bind|\\*if|\\*for|\\*bind)\\b",
-      "name": "support.type.directive.swissjs"
+      "name": "support.type.directive.swissui"
     }
   }
 }
